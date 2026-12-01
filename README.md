@@ -8,6 +8,8 @@ Pyra MCP é um servidor MCP (Model Context Protocol) que deixa a IA — Claude, 
 > "Quem está inadimplente?"
 > "Quanto do que foi pedido virou nota fiscal este mês?"
 
+**▶ [Assista à demonstração (1min21)](video/pyra-mcp-demo.mp4)**
+
 ---
 
 ## Para quem é
@@ -86,6 +88,7 @@ banco-demo/            Banco de demonstração de um ERP antigo (dados 100% fict
   gerar_dados.py         Gerador dos dados (semente fixa)
   conferencia_resultado.txt / perfil_resultado.txt  Resultados de referência
 camada-significado/    Exemplo de dicionário e glossário para o banco demo
+video/                 Vídeo de demonstração (reconstituição com os números do gabarito)
 ```
 
 O banco demo simula uma distribuidora fictícia de materiais de construção: 206 clientes, 240 produtos, 2 anos de movimento (dezembro de 2024 a novembro de 2026), cerca de 75 mil linhas. Instruções de carga em [`banco-demo/README.md`](banco-demo/README.md).
