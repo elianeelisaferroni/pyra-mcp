@@ -2,7 +2,7 @@
 
 **A Fênix renasce da pira. O seu sistema antigo também.**
 
-Pyra MCP é um servidor MCP (Model Context Protocol) que deixa a IA — Claude, ChatGPT, Copilot ou outro agente compatível — responder **em português** perguntas de gestão sobre o banco de dados de ERPs Delphi com PostgreSQL. Sem o usuário saber SQL e sem risco ao banco.
+Pyra MCP é um servidor MCP (Model Context Protocol) que deixa a IA (Claude, ChatGPT, Copilot ou outro agente compatível) responder **em português** perguntas de gestão sobre o banco de dados de ERPs Delphi com PostgreSQL. Sem o usuário saber SQL e sem risco ao banco.
 
 > "Quanto faturei em novembro?"
 > "Quem está inadimplente?"
@@ -36,8 +36,8 @@ Faturamento é pedido ou nota fiscal? Inadimplente é quem atrasou um dia ou tri
 
 Cada ERP tem o seu **dicionário** e o seu **glossário**, em arquivos YAML legíveis:
 
-- **Dicionário** — o que é cada tabela e cada campo, em português; o significado dos códigos de status; quais campos têm data em texto; quais campos são sensíveis.
-- **Glossário** — como calcular cada termo de negócio neste banco: faturamento, planejado, real x planejado, ticket médio, inadimplente, em atraso, curva ABC, margem aproximada, cliente parado, comissão e os períodos ("mês passado", "esta semana", "próximos 15 dias").
+- **Dicionário:** o que é cada tabela e cada campo, em português; o significado dos códigos de status; quais campos têm data em texto; quais campos são sensíveis.
+- **Glossário:** como calcular cada termo de negócio neste banco: faturamento, planejado, real x planejado, ticket médio, inadimplente, em atraso, curva ABC, margem aproximada, cliente parado, comissão e os períodos ("mês passado", "esta semana", "próximos 15 dias").
 
 É aqui que o Pyra se adapta a cada sistema: um script lê a estrutura do banco, a IA propõe o rascunho e a software house revisa e aprova.
 
@@ -97,7 +97,7 @@ O banco demo simula uma distribuidora fictícia de materiais de construção: 20
 
 ## Quer ver no seu sistema?
 
-Se você tem uma software house com ERP em Delphi e PostgreSQL e quer ver o Pyra respondendo perguntas sobre o banco do seu sistema, abra uma [issue](https://github.com/elianeelisaferroni/pyra-mcp/issues) ou entre em contato pelo perfil no GitHub.
+Se você tem uma software house com ERP em Delphi e PostgreSQL e quer ver o Pyra respondendo perguntas sobre o banco do seu sistema, fale comigo: **eliane.elisa.ferroni@gmail.com**
 
 ## Licença
 

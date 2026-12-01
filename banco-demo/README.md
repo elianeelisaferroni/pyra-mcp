@@ -1,4 +1,4 @@
-# Banco de demonstração — ERP antigo típico
+# Banco de demonstração: ERP antigo típico
 
 Parte da demonstração do [Pyra MCP](../README.md). Simula o banco de um ERP de uma
 distribuidora fictícia de materiais de construção, no estilo de um sistema Delphi
@@ -48,22 +48,22 @@ O 04 (gabarito) pode ser rodado no VS Code, uma consulta por vez.
 Ordem e conteúdo dos arquivos:
 
 1. Crie o banco `erp_demo` e conecte nele.
-2. `01_estrutura.sql` — cria as 13 tabelas.
-3. `02a_dados_cadastros.sql` — cidades, vendedores, grupos, fornecedores, produtos, clientes, parâmetros.
-4. `02b_dados_pedidos.sql` — pedidos e itens.
-5. `02c_dados_notas.sql` — notas fiscais e itens.
-6. `02d_dados_financeiro.sql` — contas a receber e a pagar.
-7. `05_verificar_carga.sql` — confere se todas as tabelas carregaram. Tudo tem que dar OK.
-8. `03_usuario_leitura.sql` — cria o usuário `ia_leitura`, que o agente de IA vai usar.
-9. `04_conferencia.sql` — gabarito das 11 perguntas. Rode uma consulta por vez.
-10. `06_perfil_banco.sql` — lê estrutura e amostras de qualquer banco PostgreSQL (base do dicionário).
-11. `07_visoes_mascaradas.sql` — o usuário da IA passa a ver só visões com dados sensíveis mascarados.
+2. `01_estrutura.sql`: cria as 13 tabelas.
+3. `02a_dados_cadastros.sql`: cidades, vendedores, grupos, fornecedores, produtos, clientes, parâmetros.
+4. `02b_dados_pedidos.sql`: pedidos e itens.
+5. `02c_dados_notas.sql`: notas fiscais e itens.
+6. `02d_dados_financeiro.sql`: contas a receber e a pagar.
+7. `05_verificar_carga.sql`: confere se todas as tabelas carregaram. Tudo tem que dar OK.
+8. `03_usuario_leitura.sql`: cria o usuário `ia_leitura`, que o agente de IA vai usar.
+9. `04_conferencia.sql`: gabarito das 11 perguntas. Rode uma consulta por vez.
+10. `06_perfil_banco.sql`: lê estrutura e amostras de qualquer banco PostgreSQL (base do dicionário).
+11. `07_visoes_mascaradas.sql`: o usuário da IA passa a ver só visões com dados sensíveis mascarados.
 
 Os arquivos 02 podem ser rodados de novo sem problema: cada um apaga antes o que já tinha carregado.
 
 Outros arquivos:
-- `conferencia_resultado.txt` — resultado do gabarito, para comparar com as respostas da IA.
-- `gerar_dados.py` — gera os arquivos 02 de novo. A semente é fixa: sempre gera os mesmos dados.
+- `conferencia_resultado.txt`: resultado do gabarito, para comparar com as respostas da IA.
+- `gerar_dados.py`: gera os arquivos 02 de novo. A semente é fixa: sempre gera os mesmos dados.
 
 ## Proteções do usuário ia_leitura (testadas em PostgreSQL 16)
 
