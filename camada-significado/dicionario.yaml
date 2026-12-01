@@ -3,7 +3,7 @@
 # de construção). Explica, em português, o que cada tabela e campo
 # significa. É lido pelo servidor MCP e entregue ao agente de IA.
 # Gerado a partir do 06_perfil_banco.sql e revisado pela Eliane.
-# Status: APROVADO pela Eliane em 01/12/2026; ajustado após o 1º teste (id_doc) (ver revisao-dicionario.md)
+# Status: APROVADO pela Eliane em 01/12/2026; ajustado após o 1º teste (id_doc)
 # =====================================================================
 
 sistema:

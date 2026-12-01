@@ -2,7 +2,7 @@
 # Glossário de negócio — o que o dono da empresa quer dizer com cada
 # termo, e como calcular neste banco. O agente de IA usa estas regras
 # em vez de adivinhar. :hoje = data de referência (2026-12-01 no protótipo).
-# Status: APROVADO pela Eliane em 01/12/2026; períodos detalhados após o 1º teste (ver revisao-dicionario.md)
+# Status: APROVADO pela Eliane em 01/12/2026; períodos detalhados após o 1º teste
 # =====================================================================
 
 termos:

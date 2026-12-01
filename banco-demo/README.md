@@ -1,6 +1,6 @@
 # Banco de demonstração — ERP antigo típico
 
-Parte do protótipo "IA para sistemas antigos". Simula o banco de um ERP de uma
+Parte da demonstração do [Pyra MCP](../README.md). Simula o banco de um ERP de uma
 distribuidora fictícia de materiais de construção, no estilo de um sistema Delphi
 migrado para PostgreSQL. **Todos os dados são fictícios.**
 
@@ -60,7 +60,6 @@ Ordem e conteúdo dos arquivos:
 11. `07_visoes_mascaradas.sql` — o usuário da IA passa a ver só visões com dados sensíveis mascarados.
 
 Os arquivos 02 podem ser rodados de novo sem problema: cada um apaga antes o que já tinha carregado.
-O antigo `02_dados.sql`, arquivo único, foi substituído pelos 02a a 02d e pode ser apagado.
 
 Outros arquivos:
 - `conferencia_resultado.txt` — resultado do gabarito, para comparar com as respostas da IA.
