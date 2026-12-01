@@ -1,0 +1,199 @@
+ id_doc |           cliente            | titulos | valor_vencido | maior_atraso_dias 
+--------+------------------------------+---------+---------------+-------------------
+     13 | INCORPORADORA SOUZA LTDA     |      21 |      28338.32 |               142
+     62 | CONSTRUTORA BARBOSA ME       |      10 |      27602.86 |               146
+     16 | INCORPORADORA CARDOSO EIRELI |      17 |      15861.85 |               136
+    198 | ACABAMENTOS PEREIRA ME       |       8 |      15497.15 |               144
+    152 | ALINE GOMES ALVES            |       3 |      13783.24 |               132
+     77 | ENGENHARIA CARDOSO ME        |      10 |       8491.07 |               116
+     88 | INCORPORADORA RODRIGUES LTDA |       3 |       8387.07 |               126
+     22 | CONSTRUTORA ARAUJO LTDA ME   |       2 |       7167.00 |                53
+    127 | VANESSA ARAUJO CORREIA       |       5 |       7124.86 |               124
+     28 | JOAO MARTINS NASCIMENTO      |       5 |       6955.88 |               136
+     79 | ACABAMENTOS SOUZA LTDA ME    |       6 |       6098.46 |               116
+     82 | INCORPORADORA DIAS EIRELI    |       4 |       5510.81 |                64
+     14 | TATIANE ALVES NASCIMENTO     |       1 |       4875.07 |               104
+     90 | REFORMAS FERREIRA ME         |       1 |       4151.64 |               105
+    191 | ANA NASCIMENTO CARDOSO       |       3 |       3662.95 |                69
+     60 | INCORPORADORA SANTOS LTDA    |       9 |       3180.96 |               120
+     17 | ENGENHARIA LIMA ME           |       5 |       2442.21 |               143
+     37 | FRANCISCA COSTA GOMES        |       2 |       1951.19 |               127
+     92 | ACABAMENTOS SANTOS ME        |       1 |       1834.65 |                91
+     12 | REFORMAS LIMA EIRELI         |       1 |       1475.47 |               124
+    150 | CONSTRUTORA SOUZA LTDA       |       1 |       1442.57 |               120
+     46 | EMPREITEIRA SANTOS LTDA      |       2 |       1369.05 |               137
+     94 | INSTALACOES ARAUJO LTDA ME   |       2 |       1346.63 |               116
+    144 | ANA MELO CARDOSO             |       1 |       1266.85 |               123
+    134 | MATERIAIS PEREIRA EIRELI     |       1 |       1258.20 |                65
+      5 | ACABAMENTOS CARVALHO LTDA ME |       1 |       1188.79 |               101
+    164 | ENGENHARIA ALVES ME          |       1 |        970.67 |                80
+    107 | MARIA FERREIRA RODRIGUES     |       5 |        937.31 |               148
+    117 | MATERIAIS NASCIMENTO LTDA ME |       1 |        794.64 |                71
+    182 | SIMONE TEIXEIRA RIBEIRO      |       1 |        739.85 |               104
+     20 | REFORMAS ALVES LTDA ME       |       1 |        249.52 |                71
+    112 | EMPREITEIRA OLIVEIRA LTDA    |       1 |        146.70 |               101
+     38 | RICARDO MARTINS RIBEIRO      |       1 |        104.35 |                37
+    148 | CONSTRUTORA CARDOSO ME       |       1 |         66.52 |               136
+    193 | ACABAMENTOS OLIVEIRA ME      |       1 |         23.64 |                82
+(35 rows)
+
+ titulos | a_receber 
+---------+-----------
+     213 | 239435.56
+(1 row)
+
+ titulos |  a_pagar  
+---------+-----------
+      11 | 196792.05
+(1 row)
+
+ cd_pro |                 ds_pro                  | quantidade |  valor   
+--------+-----------------------------------------+------------+----------
+     85 | CAIXA D AGUA 1000L - PROMOCIONAL        |     130.00 | 63799.10
+    174 | VASO SANITARIO C/ CAIXA - CX FECHADA    |      78.00 | 42863.65
+     81 | CAIXA D AGUA 1000L                      |      67.00 | 37019.16
+    188 | PIA INOX 1,20M - PREMIUM                |      79.00 | 31944.78
+     82 | CAIXA D AGUA 1000L - LINHA ECONOMICA    |      57.00 | 25538.64
+    125 | TINTA ACRILICA BRANCA 18L - PROMOCIONAL |      74.00 | 24988.48
+     83 | CAIXA D AGUA 1000L - PREMIUM            |      38.00 | 24563.77
+    165 | PORCELANATO 80X80 - PROMOCIONAL         |     161.00 | 17098.30
+    191 | CARRINHO DE MAO                         |      64.00 | 16036.93
+    220 | TELHA CERAMICA ROMANA - PROMOCIONAL     |       7.00 | 15387.04
+(10 rows)
+
+ cd_pro |                  ds_pro                   | qt_est | qt_min 
+--------+-------------------------------------------+--------+--------
+     11 | ARGAMASSA AC-III 20KG                     |  10.44 | 100.00
+      1 | CIMENTO CP II 50KG                        |  26.02 | 100.00
+    127 | TINTA ESMALTE 3,6L - LINHA ECONOMICA      |  34.28 | 100.00
+    225 | CUMEEIRA FIBROCIMENTO - PROMOCIONAL       |  35.48 | 100.00
+     47 | VERGALHAO CA50 10MM 12M - LINHA ECONOMICA |  43.85 | 100.00
+     73 | TUBO PVC 100MM 6M - PREMIUM               |  61.53 | 100.00
+     13 | ARGAMASSA AC-III 20KG - PREMIUM           |  66.45 | 100.00
+    137 | SELADOR ACRILICO 18L - LINHA ECONOMICA    |  67.63 | 100.00
+    120 | LAMPADA LED 9W - PROMOCIONAL              |  75.37 | 100.00
+     16 | CAL HIDRATADA 20KG                        |  78.58 | 100.00
+    216 | TELHA CERAMICA ROMANA                     |  78.92 | 100.00
+    123 | TINTA ACRILICA BRANCA 18L - PREMIUM       |  32.33 |  50.00
+     59 | ARAME RECOZIDO 1KG - CX FECHADA           |  34.92 |  50.00
+     96 | FIO FLEXIVEL 2,5MM 100M                   |  35.54 |  50.00
+    107 | DISJUNTOR BIPOLAR 32A - LINHA ECONOMICA   |   8.38 |  20.00
+    184 | CHUVEIRO ELETRICO - CX FECHADA            |  41.43 |  50.00
+     88 | REGISTRO GAVETA 3/4 - PREMIUM             |  13.70 |  20.00
+     87 | REGISTRO GAVETA 3/4 - LINHA ECONOMICA     |   5.45 |  10.00
+    224 | CUMEEIRA FIBROCIMENTO - CX FECHADA        |   5.63 |  10.00
+     85 | CAIXA D AGUA 1000L - PROMOCIONAL          |   5.64 |  10.00
+     25 | REJUNTE FLEXIVEL 1KG - PROMOCIONAL        |   0.76 |   5.00
+     89 | REGISTRO GAVETA 3/4 - CX FECHADA          |  15.85 |  20.00
+     44 | TIJOLO MACICO - CX FECHADA                |   1.05 |   5.00
+     79 | TUBO PVC 25MM 6M - CX FECHADA             |   1.19 |   5.00
+     58 | ARAME RECOZIDO 1KG - PREMIUM              |   6.20 |  10.00
+    197 | PA DE BICO - LINHA ECONOMICA              |  96.70 | 100.00
+     67 | TELA SOLDADA 2X3M - LINHA ECONOMICA       |   2.34 |   5.00
+    162 | PORCELANATO 80X80 - LINHA ECONOMICA       |   3.04 |   5.00
+    171 | VASO SANITARIO C/ CAIXA                   |   3.41 |   5.00
+    153 | COMPENSADO 15MM - PREMIUM                 |   3.42 |   5.00
+     21 | REJUNTE FLEXIVEL 1KG                      |   3.90 |   5.00
+    193 | CARRINHO DE MAO - PREMIUM                 |  19.03 |  20.00
+     26 | TIJOLO BAIANO 9 FUROS                     |   9.31 |  10.00
+    227 | AREIA MEDIA M3 - LINHA ECONOMICA          |   9.83 |  10.00
+    150 | CAIBRO 5X6 3M - PROMOCIONAL               |   9.84 |  10.00
+(35 rows)
+
+    nm_vend     | notas | faturamento | comissao 
+----------------+-------+-------------+----------
+ FERNANDA COSTA |   156 |   568590.48 | 19900.67
+ VENDA BALCAO   |   179 |   523743.57 |  5237.44
+ CARLOS MENDES  |   131 |   513971.11 | 15419.13
+ PATRICIA ALVES |   133 |   423761.39 | 12712.84
+ JULIANA ROCHA  |   114 |   366548.29 | 10996.45
+ ROBERTO LIMA   |    98 |   260514.64 |  6512.87
+ MARCOS SOUZA   |    96 |   208522.77 |  5213.07
+(7 rows)
+
+ ano  | notas | ticket_medio 
+------+-------+--------------
+ 2025 |  3261 |      3203.59
+ 2026 |  3126 |      3241.93
+(2 rows)
+
+ id_doc |            cliente             | ultima_compra | dias_sem_comprar 
+--------+--------------------------------+---------------+------------------
+     50 | INCORPORADORA CARVALHO LTDA ME | 2025-06-23    |              526
+    174 | LUIZ SOUZA MELO                | 2025-07-18    |              501
+     72 | MATERIAIS DIAS LTDA ME         | 2025-07-31    |              488
+    194 | SANDRA RIBEIRO DIAS            | 2025-08-08    |              480
+     99 | INCORPORADORA ARAUJO ME        | 2025-08-21    |              467
+    158 | JOAO CARDOSO LIMA              | 2025-09-01    |              456
+     11 | INSTALACOES NASCIMENTO LTDA ME | 2025-09-15    |              442
+    100 | ENGENHARIA BARBOSA LTDA ME     | 2025-09-20    |              437
+    145 | EMPREITEIRA CARVALHO LTDA ME   | 2025-10-06    |              421
+     42 | INSTALACOES RIBEIRO ME         | 2025-10-20    |              407
+    110 | ANTONIO ALVES GOMES            | 2025-10-22    |              405
+     86 | CONSTRUTORA OLIVEIRA LTDA      | 2025-10-22    |              405
+    173 | MATERIAIS TEIXEIRA LTDA        | 2025-10-28    |              399
+     35 | FRANCISCA SANTOS MARTINS       | 2025-11-24    |              372
+     65 | CONSTRUTORA ARAUJO EIRELI      | 2025-11-25    |              371
+    189 | CONSTRUTORA COSTA LTDA ME      | 2025-11-27    |              369
+     97 | MATERIAIS ARAUJO ME            | 2025-12-29    |              337
+    121 | REFORMAS TEIXEIRA LTDA ME      | 2026-03-16    |              260
+     91 | REFORMAS GOMES ME              | 2026-03-24    |              252
+    119 | INCORPORADORA ALVES LTDA ME    | 2026-03-31    |              245
+      6 | RICARDO COSTA OLIVEIRA         | 2026-04-07    |              238
+     31 | INCORPORADORA FERREIRA ME      | 2026-04-11    |              234
+     83 | CONSTRUTORA SILVA EIRELI       | 2026-04-13    |              232
+     32 | RAFAEL OLIVEIRA MARTINS        | 2026-04-16    |              229
+     15 | REFORMAS CORREIA EIRELI        | 2026-04-18    |              227
+     36 | JOSE RODRIGUES LIMA            | 2026-04-27    |              218
+    115 | ACABAMENTOS MOREIRA LTDA       | 2026-05-01    |              214
+     29 | MARIA OLIVEIRA BARBOSA         | 2026-05-08    |              207
+    200 | ACABAMENTOS BARBOSA LTDA       | 2026-05-11    |              204
+    153 | ENGENHARIA ALVES ME            | 2026-05-23    |              192
+    179 | EMPREITEIRA GOMES LTDA         | 2026-05-30    |              185
+     84 | INSTALACOES SILVA LTDA         | 2026-06-04    |              180
+     85 | CONSTRUTORA NASCIMENTO LTDA ME | 2026-06-29    |              155
+    182 | SIMONE TEIXEIRA RIBEIRO        | 2026-07-20    |              134
+    141 | EDUARDO OLIVEIRA GOMES         | 2026-07-20    |              134
+     44 | PAULO FERREIRA MOREIRA         | 2026-07-21    |              133
+    184 | REFORMAS RODRIGUES LTDA ME     | 2026-07-25    |              129
+    133 | FRANCISCA RIBEIRO ARAUJO       | 2026-07-28    |              126
+    169 | MARCIA GOMES CORREIA           | 2026-07-29    |              125
+    106 | ENGENHARIA MARTINS LTDA        | 2026-08-01    |              122
+     51 | MATERIAIS OLIVEIRA LTDA        | 2026-08-05    |              118
+    149 | ENGENHARIA GOMES LTDA ME       | 2026-08-19    |              104
+    117 | MATERIAIS NASCIMENTO LTDA ME   | 2026-08-22    |              101
+(43 rows)
+
+        ds_gru         |   venda    |    custo     | margem_pct 
+-----------------------+------------+--------------+------------
+ PISOS E REVESTIMENTOS |  573979.17 |  338854.2100 |       41.0
+ FERRAMENTAS           |  957348.21 |  570994.6700 |       40.4
+ ELETRICA              |  404274.46 |  244248.2200 |       39.6
+ LOUCAS E METAIS       | 2109247.90 | 1295104.0600 |       38.6
+ TINTAS                | 1343496.27 |  826554.9200 |       38.5
+ CIMENTO E ARGAMASSA   |  285596.93 |  177556.2800 |       37.8
+ AREIA E PEDRA         |  190483.91 |  120570.3100 |       36.7
+ MADEIRAS              |  512459.50 |  325595.5000 |       36.5
+ TELHAS                | 1005658.78 |  646831.2300 |       35.7
+ FERRAGENS             |  456063.67 |  293900.7400 |       35.6
+ HIDRAULICA            | 1666688.53 | 1096225.4100 |       34.2
+ TIJOLOS E BLOCOS      |  628964.47 |  430708.5300 |       31.5
+(12 rows)
+
+ cd_cfop | notas | valor_produtos |   icms    
+---------+-------+----------------+-----------
+ 5102    |   216 |      709352.06 | 127683.40
+ 5405    |     2 |        2023.48 |      0.00
+ 6102    |    33 |       94544.48 |  11345.36
+(3 rows)
+
+   mes   | planejado  |    real    | realizado_pct 
+---------+------------+------------+---------------
+ 2026-06 |  814726.19 |  814012.16 |          99.9
+ 2026-07 |  834622.00 |  826931.45 |          99.1
+ 2026-08 |  931010.75 |  910544.57 |          97.8
+ 2026-09 | 1114698.70 | 1106537.95 |          99.3
+ 2026-10 |  954226.95 |  953194.28 |          99.9
+ 2026-11 |  849802.68 |  805920.02 |          94.8
+(6 rows)
+

@@ -1,0 +1,203 @@
+# =====================================================================
+# Dicionário de dados — ERP de demonstração (distribuidora de materiais
+# de construção). Explica, em português, o que cada tabela e campo
+# significa. É lido pelo servidor MCP e entregue ao agente de IA.
+# Gerado a partir do 06_perfil_banco.sql e revisado pela Eliane.
+# Status: APROVADO pela Eliane em 01/12/2026; ajustado após o 1º teste (id_doc) (ver revisao-dicionario.md)
+# =====================================================================
+
+sistema:
+  nome: ERP Demonstração
+  empresa: distribuidora de materiais de construção (fictícia)
+  banco: PostgreSQL
+  data_referencia: "2026-12-01"   # "hoje" para as perguntas do protótipo
+
+regras_gerais:
+  - "Nomes de tabelas e campos estão em minúsculas no PostgreSQL (tb_cli, cr_tit). Use sem schema: o usuário da IA enxerga visões com os mesmos nomes."
+  - "Não há chaves estrangeiras declaradas. As ligações entre tabelas estão na seção 'ligacoes'."
+  - "Datas de vencimento e pagamento de contas a receber (cr_tit) e de cadastro de cliente (tb_cli.dt_cad) estão guardadas como texto AAAAMMDD. Converter com TO_DATE(campo, 'YYYYMMDD')."
+  - "Faturamento (o REAL) vem só das notas fiscais normais: nf_cab.st_nf = 'N', pela data nf_cab.dt_emi. Notas canceladas ('C') ficam fora."
+  - "Pedido é o PLANEJADO: mov_ped com st_ped em ('A', 'F'). Pedidos cancelados ('C') ficam fora. Pedido nunca é chamado de faturamento."
+  - "Para saber o vendedor de uma nota, ligar nf_cab.nr_ped a mov_ped.nr_ped."
+  - "Campos marcados como sensivel são sempre mascarados nas respostas."
+  - "mov_ped.vl_tot já está líquido do desconto (vl_desc)."
+  - "Existem clientes cadastrados em duplicidade (mesmo CPF/CNPJ com códigos diferentes). Para contar ou listar clientes únicos, agrupar por tb_cli.id_doc. Nunca agrupar por nr_cpfcnpj: ele vem mascarado e documentos diferentes ficam iguais."
+  - "O custo do produto (cad_prod.vl_cus) é o custo atual do cadastro, não o custo da época da venda. Margens são aproximadas."
+
+tabelas:
+
+  tb_cli:
+    nome: Clientes
+    descricao: Cadastro de clientes, pessoas físicas e empresas.
+    campos:
+      cd_cli:     { nome: Código do cliente, chave: true }
+      nm_cli:     { nome: Nome ou razão social, observacao: "Alguns nomes têm espaço sobrando no fim (cadastro duplicado). Usar TRIM." }
+      nm_fant:    { nome: Nome fantasia ou apelido }
+      tp_pes:     { nome: Tipo de pessoa, valores: { F: Pessoa física, J: Pessoa jurídica } }
+      nr_cpfcnpj: { nome: CPF ou CNPJ, sensivel: true }
+      nr_fone:    { nome: Telefone, sensivel: true }
+      ds_email:   { nome: E-mail, sensivel: true }
+      ds_end:     { nome: Endereço, sensivel: true }
+      cd_cid:     { nome: Cidade, ligacao: tb_cid.cd_cid }
+      vl_limcred: { nome: Limite de crédito, unidade: R$ }
+      fl_ativo:   { nome: Cliente ativo, valores: { S: Ativo, N: Inativo } }
+      dt_cad:     { nome: Data de cadastro, tipo_real: "data como texto AAAAMMDD" }
+      id_doc:     { nome: Identificador da pessoa ou empresa, observacao: "Mesmo CPF/CNPJ = mesmo id_doc. Use para achar e juntar cadastros duplicados. Não revela o documento e pode mudar quando o cadastro muda: não guardar." }
+
+  tb_for:
+    nome: Fornecedores
+    descricao: Cadastro de fornecedores de mercadoria.
+    campos:
+      cd_for:   { nome: Código do fornecedor, chave: true }
+      nm_for:   { nome: Razão social }
+      nr_cnpj:  { nome: CNPJ, sensivel: true }
+      nr_fone:  { nome: Telefone, sensivel: true }
+      cd_cid:   { nome: Cidade, ligacao: tb_cid.cd_cid }
+      fl_ativo: { nome: Fornecedor ativo, valores: { S: Ativo, N: Inativo } }
+      id_doc:   { nome: Identificador da empresa, observacao: "Mesmo CNPJ = mesmo id_doc. Use para juntar cadastros duplicados." }
+
+  tb_vend:
+    nome: Vendedores
+    descricao: Vendedores e canal de balcão.
+    campos:
+      cd_vend:  { nome: Código do vendedor, chave: true }
+      nm_vend:  { nome: Nome do vendedor, observacao: "'VENDA BALCAO' não é uma pessoa, é a venda feita direto no balcão da loja. A comissão do balcão é rateada entre os atendentes da loja." }
+      pc_comis: { nome: Percentual de comissão, unidade: "%" }
+      fl_ativo: { nome: Vendedor ativo, valores: { S: Ativo, N: Desligado } }
+
+  tb_cid:
+    nome: Cidades
+    campos:
+      cd_cid:  { nome: Código da cidade, chave: true }
+      nm_cid:  { nome: Nome da cidade }
+      sg_uf:   { nome: Estado (UF) }
+      cd_ibge: { nome: Código IBGE do município }
+
+  tb_gru:
+    nome: Grupos de produto
+    campos:
+      cd_gru: { nome: Código do grupo, chave: true }
+      ds_gru: { nome: Nome do grupo }
+
+  cad_prod:
+    nome: Produtos
+    descricao: Cadastro de produtos com preço, custo e estoque atuais.
+    campos:
+      cd_pro:   { nome: Código do produto, chave: true }
+      ds_pro:   { nome: Descrição do produto }
+      cd_gru:   { nome: Grupo, ligacao: tb_gru.cd_gru }
+      ds_un:    { nome: Unidade de venda, valores: { UN: Unidade, SC: Saco, KG: Quilo, LT: Lata, BR: Barra, M2: Metro quadrado, M3: Metro cúbico, MIL: Milheiro, RL: Rolo } }
+      vl_cus:   { nome: Custo unitário atual, unidade: R$ }
+      vl_ven:   { nome: Preço de venda atual (tabela), unidade: R$ }
+      qt_est:   { nome: Quantidade em estoque }
+      qt_min:   { nome: Estoque mínimo }
+      cd_ncm:   { nome: Código NCM (classificação fiscal) }
+      cd_for:   { nome: Fornecedor principal, ligacao: tb_for.cd_for }
+      fl_ativo: { nome: Produto ativo, valores: { S: Ativo, N: Fora de linha } }
+
+  mov_ped:
+    nome: Pedidos de venda
+    descricao: Cabeçalho dos pedidos de venda.
+    campos:
+      nr_ped:  { nome: Número do pedido, chave: true }
+      cd_cli:  { nome: Cliente, ligacao: tb_cli.cd_cli }
+      cd_vend: { nome: Vendedor, ligacao: tb_vend.cd_vend }
+      dt_emi:  { nome: Data do pedido }
+      cd_cpg:  { nome: Condição de pagamento, valores: { "001": À vista, "002": "2 parcelas (30 e 60 dias)", "003": "3 parcelas (30, 60 e 90 dias)" } }
+      vl_desc: { nome: Desconto concedido, unidade: R$ }
+      vl_tot:  { nome: Valor total do pedido, unidade: R$, observacao: Já descontado. }
+      st_ped:  { nome: Situação do pedido, valores: { A: Em aberto (ainda não faturado), F: Faturado, C: Cancelado } }
+
+  mov_pedit:
+    nome: Itens dos pedidos
+    campos:
+      nr_ped: { nome: Número do pedido, ligacao: mov_ped.nr_ped }
+      nr_ite: { nome: Sequência do item }
+      cd_pro: { nome: Produto, ligacao: cad_prod.cd_pro }
+      qt_ite: { nome: Quantidade }
+      vl_uni: { nome: Preço unitário praticado, unidade: R$ }
+      vl_tot: { nome: Total do item, unidade: R$, observacao: "Antes do desconto do pedido." }
+
+  nf_cab:
+    nome: Notas fiscais de venda
+    campos:
+      nr_nf:    { nome: Número da nota, chave: true }
+      nr_serie: { nome: Série da nota }
+      nr_ped:   { nome: Pedido de origem, ligacao: mov_ped.nr_ped }
+      cd_cli:   { nome: Cliente, ligacao: tb_cli.cd_cli }
+      dt_emi:   { nome: Data de emissão }
+      cd_cfop:  { nome: CFOP (natureza da operação), valores: { "5102": Venda dentro do estado, "6102": Venda para outro estado, "5405": "Venda com ICMS já recolhido por substituição tributária" } }
+      vl_prod:  { nome: Valor dos produtos, unidade: R$ }
+      vl_icms:  { nome: Valor do ICMS, unidade: R$ }
+      vl_tot:   { nome: Valor total da nota, unidade: R$ }
+      st_nf:    { nome: Situação da nota, valores: { N: Normal, C: Cancelada } }
+
+  nf_ite:
+    nome: Itens das notas fiscais
+    campos:
+      nr_nf:    { nome: Número da nota, ligacao: nf_cab.nr_nf }
+      nr_serie: { nome: Série, ligacao: nf_cab.nr_serie }
+      nr_ite:   { nome: Sequência do item }
+      cd_pro:   { nome: Produto, ligacao: cad_prod.cd_pro }
+      qt_ite:   { nome: Quantidade }
+      vl_uni:   { nome: Preço unitário, unidade: R$ }
+      vl_tot:   { nome: Total do item, unidade: R$, observacao: "Já com o desconto do pedido rateado." }
+      pc_icms:  { nome: Alíquota de ICMS, unidade: "%" }
+      vl_icms:  { nome: Valor do ICMS do item, unidade: R$ }
+
+  cr_tit:
+    nome: Contas a receber
+    descricao: Parcelas a receber dos clientes, geradas pelas notas faturadas.
+    campos:
+      nr_tit:  { nome: Número do título }
+      nr_parc: { nome: Número da parcela }
+      cd_cli:  { nome: Cliente, ligacao: tb_cli.cd_cli }
+      nr_ped:  { nome: Pedido de origem, ligacao: mov_ped.nr_ped }
+      dt_emi:  { nome: Data de emissão }
+      dt_ven:  { nome: Data de vencimento, tipo_real: "data como texto AAAAMMDD" }
+      dt_pag:  { nome: Data de pagamento, tipo_real: "data como texto AAAAMMDD", observacao: Vazio se não foi pago. }
+      vl_tit:  { nome: Valor da parcela, unidade: R$ }
+      vl_pag:  { nome: Valor pago, unidade: R$, observacao: Inclui juros. }
+      vl_jur:  { nome: Juros cobrados por atraso, unidade: R$ }
+      st_tit:  { nome: Situação, valores: { A: Em aberto, P: Pago } }
+
+  cp_tit:
+    nome: Contas a pagar
+    descricao: Parcelas a pagar a fornecedores e despesas fixas.
+    campos:
+      nr_tit:  { nome: Número do título }
+      nr_parc: { nome: Número da parcela }
+      cd_for:  { nome: Fornecedor, ligacao: tb_for.cd_for, observacao: "Vazio nas despesas fixas (aluguel, folha, energia)." }
+      ds_hist: { nome: Histórico (descrição da conta) }
+      dt_ven:  { nome: Data de vencimento }
+      dt_pag:  { nome: Data de pagamento, observacao: Vazio se não foi paga. }
+      vl_tit:  { nome: Valor da parcela, unidade: R$ }
+      vl_pag:  { nome: Valor pago, unidade: R$ }
+      st_tit:  { nome: Situação, valores: { A: Em aberto, P: Paga } }
+
+  tb_par:
+    nome: Parâmetros do sistema
+    campos:
+      cd_par: { nome: Código do parâmetro }
+      vl_par: { nome: Valor do parâmetro }
+    valores_conhecidos:
+      UF_EMP:  Estado da empresa
+      PC_JUR:  Juros de atraso ao mês (%)
+      DD_CAR:  Dias de carência antes de cobrar juros
+      FL_BLQ:  Bloqueia venda para cliente em atraso (S/N)
+      DD_BLQ:  Dias de atraso para bloquear o cliente
+      SR_NF:   Série padrão da nota fiscal
+      FL_ST:   Empresa é substituta tributária (S/N)
+      CD_CPGP: Condição de pagamento padrão
+      PC_DMAX: Desconto máximo permitido ao vendedor (%)
+      VS_SIS:  Versão do sistema
+
+ligacoes:
+  - "tb_cli.cd_cli = mov_ped.cd_cli = nf_cab.cd_cli = cr_tit.cd_cli"
+  - "mov_ped.nr_ped = mov_pedit.nr_ped = nf_cab.nr_ped = cr_tit.nr_ped"
+  - "nf_cab.(nr_nf, nr_serie) = nf_ite.(nr_nf, nr_serie)"
+  - "cad_prod.cd_pro = mov_pedit.cd_pro = nf_ite.cd_pro"
+  - "cad_prod.cd_gru = tb_gru.cd_gru"
+  - "mov_ped.cd_vend = tb_vend.cd_vend"
+  - "tb_cli.cd_cid = tb_cid.cd_cid ; tb_for.cd_cid = tb_cid.cd_cid"
+  - "cp_tit.cd_for = tb_for.cd_for (só compras de mercadoria)"

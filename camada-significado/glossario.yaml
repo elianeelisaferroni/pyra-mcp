@@ -1,0 +1,82 @@
+# =====================================================================
+# Glossário de negócio — o que o dono da empresa quer dizer com cada
+# termo, e como calcular neste banco. O agente de IA usa estas regras
+# em vez de adivinhar. :hoje = data de referência (2026-12-01 no protótipo).
+# Status: APROVADO pela Eliane em 01/12/2026; períodos detalhados após o 1º teste (ver revisao-dicionario.md)
+# =====================================================================
+
+termos:
+
+  faturamento:
+    significado: "O REAL: total efetivamente faturado em nota fiscal no período."
+    regra: "Soma de nf_cab.vl_tot com st_nf = 'N', pela data nf_cab.dt_emi."
+    sql: "SELECT SUM(vl_tot) FROM nf_cab WHERE st_nf = 'N' AND dt_emi BETWEEN :inicio AND :fim"
+    sinonimos: [vendas, receita, quanto vendi, quanto faturei, real]
+
+  planejado:
+    significado: "O PLANEJADO: total de pedidos de venda tirados no período, faturados ou ainda em aberto."
+    regra: "Soma de mov_ped.vl_tot com st_ped em ('A', 'F'), pela data mov_ped.dt_emi."
+    sql: "SELECT SUM(vl_tot) FROM mov_ped WHERE st_ped IN ('A', 'F') AND dt_emi BETWEEN :inicio AND :fim"
+    sinonimos: [pedidos, carteira de pedidos, vendido em pedido]
+    observacao: "Nunca chamar de faturamento."
+
+  real_x_planejado:
+    significado: "Comparação entre o que foi pedido (planejado) e o que virou nota fiscal (real)."
+    regra: "Planejado e faturamento no mesmo período. Diferença = pedidos ainda não faturados + pedidos cuja nota foi cancelada. Percentual realizado = real / planejado * 100."
+
+  ticket_medio:
+    significado: Valor médio de cada nota fiscal faturada.
+    regra: "Média de nf_cab.vl_tot com st_nf = 'N' no período."
+    sql: "SELECT ROUND(AVG(vl_tot), 2) FROM nf_cab WHERE st_nf = 'N' AND dt_emi BETWEEN :inicio AND :fim"
+
+  inadimplente:
+    significado: Cliente com parcela vencida e não paga há mais de 30 dias.
+    regra: "cr_tit com st_tit = 'A' e TO_DATE(dt_ven, 'YYYYMMDD') < :hoje - 30."
+    sql: "SELECT c.id_doc, MIN(TRIM(c.nm_cli)) AS cliente, SUM(t.vl_tit) FROM cr_tit t JOIN tb_cli c ON c.cd_cli = t.cd_cli WHERE t.st_tit = 'A' AND TO_DATE(t.dt_ven, 'YYYYMMDD') < :hoje - 30 GROUP BY c.id_doc"
+    observacao: "Vencido há 1 a 30 dias é 'em atraso', ainda não inadimplente."
+    sinonimos: [caloteiro, quem está devendo, devedores]
+
+  em_atraso:
+    significado: Parcela vencida e não paga, qualquer número de dias.
+    regra: "cr_tit com st_tit = 'A' e TO_DATE(dt_ven, 'YYYYMMDD') < :hoje."
+
+  a_receber:
+    significado: Parcelas em aberto que ainda vão vencer no período.
+    regra: "cr_tit com st_tit = 'A' e TO_DATE(dt_ven, 'YYYYMMDD') entre :hoje e o fim do período."
+
+  a_pagar:
+    significado: Contas a pagar em aberto que vencem no período.
+    regra: "cp_tit com st_tit = 'A' e dt_ven entre :hoje e o fim do período."
+    observacao: "Inclui despesas fixas (aluguel, folha) e compras de fornecedores."
+
+  margem:
+    significado: Quanto sobra da venda depois do custo da mercadoria, em %.
+    regra: "(venda - custo) / venda * 100. Venda = nf_ite.vl_tot das notas normais. Custo = nf_ite.qt_ite * cad_prod.vl_cus."
+    observacao: "Aproximada: usa o custo atual do cadastro, não o custo da época da venda."
+
+  curva_abc:
+    significado: Classificação dos produtos (ou clientes) pela participação no faturamento.
+    regra: "Ordenar pelo faturamento (notas normais). A = os que somam os primeiros 80% do faturamento; B = os próximos 15%; C = os últimos 5%."
+
+  estoque_baixo:
+    significado: Produto ativo com estoque abaixo do mínimo.
+    regra: "cad_prod com fl_ativo = 'S' e qt_est < qt_min."
+
+  cliente_parado:
+    significado: Cliente ativo que não compra há mais de 90 dias.
+    regra: "Última nota normal (nf_cab.dt_emi, st_nf = 'N') anterior a :hoje - 90, com tb_cli.fl_ativo = 'S'. Juntar cadastros duplicados por tb_cli.id_doc."
+    sinonimos: [cliente sumido, cliente inativo de compra]
+
+  comissao:
+    significado: Valor de comissão do vendedor no período.
+    regra: "Faturamento (notas normais) do vendedor * tb_vend.pc_comis / 100. Vendedor da nota: nf_cab.nr_ped -> mov_ped.cd_vend."
+
+periodos:
+  regra_geral:          "O movimento de :hoje ainda não terminou. Períodos que olham para trás vão até o dia anterior a :hoje."
+  mes_passado:          "Do primeiro ao último dia do mês anterior a :hoje."
+  esta_semana:          "Os próximos 7 dias, de :hoje até :hoje + 6."
+  proximos_n_dias:      "De :hoje até :hoje + N - 1. Ex.: próximos 15 dias = :hoje até :hoje + 14."
+  ultimos_n_dias:       "De :hoje - N até o dia anterior a :hoje."
+  trimestre:            "Os três meses completos anteriores a :hoje, salvo pedido diferente."
+  este_ano:             "De 1º de janeiro até o dia anterior a :hoje."
+  mesmo_periodo_ano_anterior: "As mesmas datas de início e fim, um ano antes. Ex.: este ano até 30/11 compara com 01/01 a 30/11 do ano anterior."
